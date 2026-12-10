@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1220"><title>BARAD PERSONAL SPACE</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#131e30;--line:#293a52;--muted:#a6b5c9;--text:#f4f7fb;--accent:#69c0ff}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 18% 0%,#1b3858 0,transparent 45%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}
+.wrap{width:min(1050px,92%);margin:auto;padding:42px 0}.brand{display:flex;align-items:center;gap:14px;margin-bottom:32px}.mark{width:49px;height:49px;border-radius:15px;background:linear-gradient(135deg,#62c5ff,#4779ed);display:grid;place-items:center;color:#071321;font-weight:900;font-size:21px}
+h1{font-size:clamp(22px,4vw,32px);margin:0;letter-spacing:.5px}.sub{color:var(--muted);margin:7px 0 0;font-size:13px}.card{background:rgba(19,30,48,.96);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 18px 60px #0005}
+.auth{max-width:440px;margin:6vh auto}.field{width:100%;padding:14px 15px;border-radius:12px;border:1px solid var(--line);background:#0b1423;color:var(--text);font:inherit;margin:8px 0 14px;outline:none}.field:focus{border-color:var(--accent)}
+label{font-size:13px;color:#c5d2e3}.btn{border:0;border-radius:12px;padding:13px 18px;background:var(--accent);color:#071321;font-weight:700;font-size:14px;cursor:pointer}.btn:disabled{opacity:.55;cursor:wait}.muted{color:var(--muted);font-size:12px;line-height:1.9}.error{color:#ffaaaa;min-height:22px;font-size:13px}
+.hidden{display:none!important}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:24px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:15px}.tile{min-height:145px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#17263b,#101a2a);display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;color:var(--text);gap:12px;transition:.18s}.tile:hover{transform:translateY(-3px);border-color:#5b9dd6}.ico{width:54px;height:54px;border-radius:16px;background:#233a57;display:grid;place-items:center;font-size:26px}.tile span:last-child{font-size:14px}
+.smallbtn{background:#263b56;color:#eaf4ff;border:1px solid #385575;border-radius:10px;padding:10px 13px;cursor:pointer}.section-title{font-size:17px;margin:0 0 18px}.foot{margin-top:24px;color:var(--muted);font-size:11px;text-align:center}
+@media(max-width:560px){.wrap{padding:25px 0}.card{padding:19px}.auth{margin:3vh auto}}
+</style></head>
+<body><main class="wrap">
+<header class="brand"><div class="mark">B</div><div><h1>BARAD PERSONAL SPACE</h1><p class="sub">فضای شخصی و میانبرهای دیجیتال</p></div></header>
+<section id="loginPanel" class="card auth"><h2 class="section-title">ورود به فضای شخصی</h2>
+<p class="muted">برای ورود، ایمیل و رمز عبور حساب شخصی‌ات را وارد کن.</p>
+<form id="loginForm"><label for="email">ایمیل</label><input class="field" id="email" type="email" autocomplete="username" required placeholder="name@example.com">
+<label for="password">رمز عبور</label><input class="field" id="password" type="password" autocomplete="current-password" required placeholder="رمز عبور">
+<button class="btn" id="loginBtn" type="submit">ورود امن</button></form><p id="loginError" class="error" role="status"></p>
+<p class="muted">ورود هنوز فعال نشده است؛ مدیر سایت باید ابتدا تنظیمات امن Supabase را انجام دهد.</p></section>
+<section id="dashboard" class="hidden"><div class="top"><div><h2 class="section-title">داشبورد من</h2><p class="sub">خوش آمدی! یکی از میانبرها را انتخاب کن.</p></div><button id="logoutBtn" class="smallbtn">خروج از حساب</button></div>
+<div class="grid">
+<a class="tile" href="https://www.microsoft.com/" target="_blank" rel="noopener noreferrer"><span class="ico">▦</span><span>Microsoft</span></a>
+<a class="tile" href="https://onedrive.live.com/" target="_blank" rel="noopener noreferrer"><span class="ico">☁️</span><span>OneDrive</span></a>
+<a class="tile" href="https://www.office.com/" target="_blank" rel="noopener noreferrer"><span class="ico">▣</span><span>Microsoft 365</span></a>
+<a class="tile" href="https://outlook.live.com/" target="_blank" rel="noopener noreferrer"><span class="ico">✉️</span><span>Outlook</span></a>
+<a class="tile" href="https://drive.google.com/" target="_blank" rel="noopener noreferrer"><span class="ico">📁</span><span>Google Drive</span></a>
+<a class="tile" href="https://github.com/" target="_blank" rel="noopener noreferrer"><span class="ico">⌘</span><span>GitHub</span></a>
+</div><p class="foot">این صفحه میانبر سایت‌هاست؛ فایل‌های خصوصی را در فضای ابری امن خودشان نگه دار.</p></section>
+</main>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+// بعد از ساخت پروژه Supabase این دو مقدار را جایگزین کن.
+const SUPABASE_URL = 'PASTE_YOUR_SUPABASE_PROJECT_URL';
+const SUPABASE_ANON_KEY = 'PASTE_YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY';
+const loginPanel=document.getElementById('loginPanel'),dashboard=document.getElementById('dashboard');
+const loginError=document.getElementById('loginError'),loginBtn=document.getElementById('loginBtn');
+if(SUPABASE_URL.startsWith('PASTE_')||SUPABASE_ANON_KEY.startsWith('PASTE_')){
+ loginError.textContent='تنظیمات اتصال امن هنوز انجام نشده است.';
+}else{
+ const supabase=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+ const showSession=session=>{loginPanel.classList.toggle('hidden',!!session);dashboard.classList.toggle('hidden',!session)};
+ const {data:{session}}=await supabase.auth.getSession();showSession(session);
+ supabase.auth.onAuthStateChange((_event,newSession)=>showSession(newSession));
+ document.getElementById('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();loginError.textContent='';loginBtn.disabled=true;loginBtn.textContent='در حال بررسی...';
+  const {error}=await supabase.auth.signInWithPassword({email:document.getElementById('email').value.trim(),password:document.getElementById('password').value});
+  if(error)loginError.textContent='ورود انجام نشد؛ ایمیل و رمز را بررسی کن.';
+  loginBtn.disabled=false;loginBtn.textContent='ورود امن';
+ });
+ document.getElementById('logoutBtn').addEventListener('click',async()=>{await supabase.auth.signOut()});
+}
+</script></body></html>
