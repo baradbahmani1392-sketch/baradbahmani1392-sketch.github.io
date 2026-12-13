@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>پرونده ۰۰۷ | قفل موسیقی</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    padding: 24px; background:
+      radial-gradient(circle at 20% 15%, rgba(35,90,115,.28), transparent 34%),
+      radial-gradient(circle at 80% 85%, rgba(104,57,120,.22), transparent 32%),
+      #090d16; color: #eef2f8;
+    font-family: Tahoma, Arial, sans-serif;
+  }
+  .card {
+    width: min(720px, 100%); padding: clamp(24px, 5vw, 46px);
+    border: 1px solid rgba(160,190,220,.25); border-radius: 22px;
+    background: rgba(15,22,35,.94); box-shadow: 0 24px 80px #0009;
+  }
+  .eyebrow { color: #9eb4cc; letter-spacing: 2px; font-size: 12px; }
+  h1 { margin: 12px 0 8px; font-size: clamp(26px, 5vw, 38px); }
+  .sub { color: #b7c4d5; line-height: 2; }
+  .clue {
+    margin: 24px 0; padding: 18px; border-radius: 14px;
+    background: #101b2b; border: 1px solid #263b55; line-height: 2.1;
+  }
+  .clue strong { color: #d6b875; }
+  .notes {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+    margin: 22px 0;
+  }
+  select {
+    width: 100%; padding: 13px 8px; border-radius: 10px;
+    border: 1px solid #43536b; background: #0b1320; color: #fff;
+    font: inherit; font-size: 16px; text-align: center;
+  }
+  label { display: block; color: #aebdd0; font-size: 13px; margin-bottom: 7px; }
+  button {
+    width: 100%; border: 0; border-radius: 12px; padding: 15px;
+    background: linear-gradient(110deg, #b99553, #e0c58d);
+    color: #17130b; font: bold 16px Tahoma, Arial, sans-serif; cursor: pointer;
+  }
+  button:hover { filter: brightness(1.08); }
+  #message { min-height: 32px; margin-top: 18px; text-align: center; line-height: 1.8; }
+  .error { color: #ff9a9a; }
+  .success { color: #9ee0b2; }
+  #finalLink {
+    display: none; margin-top: 18px; text-align: center; padding: 16px;
+    border: 1px solid #b99553; border-radius: 12px; color: #f0d69f;
+    text-decoration: none; font-weight: bold; background: #211d16;
+  }
+  .foot { color: #718198; font-size: 12px; text-align: center; margin-top: 28px; }
+  @media (max-width: 430px) { .notes { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="eyebrow">CASE FILE 007 · مرحله چهارم</div>
+  <h1>قفل موسیقی 🎼</h1>
+  <p class="sub">برای باز کردن قفل، نت‌های میزان خواسته‌شده را با دقت و به همان ترتیب وارد کنید.</p>
+  <section class="clue">
+    <div><strong>کتاب:</strong> چرنی، اپوس ۵۹۹</div>
+    <div><strong>درس:</strong> ۶۶</div>
+    <div><strong>میزان:</strong> ۸</div>
+    <div><strong>کلید:</strong> سل 𝄞</div>
+    <p>نت‌های میزان هشتم را از چپ به راست بخوانید و در خانه‌های زیر وارد کنید.</p>
+  </section>
+  <div id="notes" class="notes"></div>
+  <button id="check">بررسی رمز</button>
+  <div id="message" aria-live="polite"></div>
+  <a id="finalLink" href="https://drive.google.com/file/d/1WzjhXFG9hjd51EZUFrYspIb9KLxF8qy5/view?usp=sharing" target="_blank" rel="noopener noreferrer">▶ ویدئوی باراد</a>
+  <div class="foot">پرونده ۰۰۷ · فقط ترتیب درست، قفل را باز می‌کند.</div>
+</main>
+<script>
+  const noteNames = ["انتخاب نت", "دو", "ر", "می", "فا", "سل", "لا", "سی"];
+  const noteContainer = document.getElementById("notes");
+  for (let i = 0; i < 9; i++) {
+    const wrap = document.createElement("div");
+    const label = document.createElement("label");
+    label.textContent = `نت شماره ${i + 1}`;
+    const select = document.createElement("select");
+    select.setAttribute("aria-label", `نت شماره ${i + 1}`);
+    noteNames.forEach((name, index) => {
+      const option = document.createElement("option");
+      option.value = index === 0 ? "" : name;
+      option.textContent = name;
+      select.appendChild(option);
+    });
+    wrap.append(label, select);
+    noteContainer.appendChild(wrap);
+  }
+  const answer = ["لا", "سی", "دو", "ر", "می", "فا", "سل", "لا", "لا"];
+  document.getElementById("check").addEventListener("click", () => {
+    const entered = [...noteContainer.querySelectorAll("select")].map(s => s.value);
+    const message = document.getElementById("message");
+    const link = document.getElementById("finalLink");
+    const correct = entered.every((note, i) => note === answer[i]);
+    if (correct) {
+      message.textContent = "رمز تأیید شد. پرونده آماده باز شدن است.";
+      message.className = "success";
+      link.style.display = "block";
+    } else {
+      message.textContent = "نت‌ها صحیح نیستند. ترتیب و جایگاه هر نت را دوباره بررسی کنید.";
+      message.className = "error";
+      link.style.display = "none";
+    }
+  });
+</script>
+</body>
+</html>
